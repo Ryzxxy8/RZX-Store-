@@ -4,201 +4,170 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080b14">
+  <meta name="description" content="Discover RZX projects and trusted open-source applications.">
   <title>RZX Store</title>
-
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      background: #080b14;
-      color: #ffffff;
-      font-family: Arial, sans-serif;
-    }
-
-    header {
-      padding: 22px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #20283a;
-    }
-
-    .logo {
-      font-size: 25px;
-      font-weight: bold;
-      color: #39a9ff;
-    }
-
-    .badge {
-      color: #39a9ff;
-      font-size: 12px;
-    }
-
-    main {
-      max-width: 1000px;
-      margin: auto;
-      padding: 28px 20px;
-    }
-
-    .hero {
-      padding: 30px 20px;
-      background: linear-gradient(135deg, #142442, #101421);
-      border: 1px solid #263d60;
-      border-radius: 18px;
-      margin-bottom: 28px;
-    }
-
-    .hero h1 {
-      font-size: 30px;
-      margin-bottom: 12px;
-    }
-
-    .hero p {
-      color: #aab8ce;
-      line-height: 1.6;
-    }
-
-    .search {
-      width: 100%;
-      padding: 15px;
-      margin: 20px 0;
-      border: 1px solid #29354a;
-      border-radius: 12px;
-      background: #111827;
-      color: white;
-      font-size: 15px;
-    }
-
-    h2 {
-      margin-bottom: 18px;
-    }
-
-    .apps {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 15px;
-    }
-
-    .card {
-      background: #111827;
-      padding: 20px;
-      border: 1px solid #263247;
-      border-radius: 15px;
-    }
-
-    .icon {
-      font-size: 35px;
-      margin-bottom: 12px;
-    }
-
-    .card h3 {
-      margin-bottom: 8px;
-    }
-
-    .card p {
-      color: #9caec5;
-      font-size: 13px;
-      line-height: 1.5;
-      margin-bottom: 16px;
-    }
-
-    button {
-      background: #1689ed;
-      color: white;
-      border: none;
-      border-radius: 8px;
-      padding: 11px 16px;
-      cursor: pointer;
-      font-weight: bold;
-    }
-
-    footer {
-      text-align: center;
-      padding: 30px;
-      color: #75849b;
-      font-size: 12px;
-    }
+    :root { color-scheme: dark; --bg:#080b14; --panel:#111827; --line:#263247; --blue:#39a9ff; --muted:#9caec5; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:#fff; font-family:Arial,sans-serif; min-height:100vh; }
+    header { padding:18px 22px; display:flex; justify-content:space-between; align-items:center; gap:12px; border-bottom:1px solid #20283a; position:sticky; top:0; background:#080b14ed; backdrop-filter:blur(12px); z-index:5; }
+    .logo { font-size:24px; font-weight:800; color:var(--blue); letter-spacing:1px; }
+    .header-right { display:flex; align-items:center; gap:12px; }
+    .version { color:var(--blue); font-size:11px; }
+    button, input { font:inherit; }
+    button { cursor:pointer; }
+    .lang { border:1px solid #315174; background:#142442; color:#fff; border-radius:9px; padding:9px 12px; }
+    main { max-width:1050px; margin:auto; padding:28px 18px 48px; }
+    .hero { padding:32px 22px; background:linear-gradient(135deg,#142442,#101421); border:1px solid #263d60; border-radius:18px; margin-bottom:22px; }
+    .hero h1 { font-size:clamp(26px,5vw,38px); margin-bottom:12px; }
+    .hero p { color:#b5c5da; line-height:1.65; max-width:650px; }
+    .search { width:100%; padding:15px; margin:0 0 16px; border:1px solid #29354a; border-radius:12px; background:var(--panel); color:white; font-size:15px; }
+    .filters { display:flex; flex-wrap:wrap; gap:9px; margin-bottom:26px; }
+    .filter { background:#111827; color:#b9c8dc; border:1px solid var(--line); padding:9px 13px; border-radius:999px; }
+    .filter.active { color:#fff; background:#12365a; border-color:#1689ed; }
+    .section-title { font-size:21px; margin-bottom:16px; }
+    .apps { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:15px; }
+    .card { background:var(--panel); padding:19px; border:1px solid var(--line); border-radius:15px; }
+    .icon { font-size:34px; margin-bottom:12px; }
+    .card h3 { margin-bottom:8px; }
+    .card p { color:var(--muted); font-size:13px; line-height:1.55; min-height:40px; margin-bottom:15px; }
+    .tag { display:inline-block; font-size:11px; color:#8fcaff; background:#142b43; border-radius:6px; padding:5px 8px; margin-bottom:14px; }
+    .primary { background:#1689ed; color:white; border:0; border-radius:8px; padding:10px 14px; font-weight:bold; }
+    .empty { display:none; color:var(--muted); padding:24px 4px; }
+    .notice { margin-top:25px; padding:15px; border:1px solid #29354a; border-radius:12px; color:var(--muted); font-size:13px; line-height:1.6; }
+    footer { text-align:center; padding:25px; color:#75849b; font-size:12px; border-top:1px solid #20283a; }
+    dialog { width:min(92%,480px); margin:auto; padding:24px; border:1px solid #315174; border-radius:16px; background:#111827; color:white; }
+    dialog::backdrop { background:#000b; }
+    dialog h2 { margin-bottom:12px; }
+    dialog p { color:var(--muted); line-height:1.6; margin-bottom:18px; }
+    .close { background:#263247; color:white; border:0; border-radius:8px; padding:10px 14px; }
+    @media(max-width:480px) { header { padding:15px; } .logo { font-size:20px; } .version { display:none; } main { padding:20px 14px 36px; } .hero { padding:25px 18px; } }
   </style>
 </head>
-
 <body>
-
 <header>
   <div class="logo">RZX STORE</div>
-  <div class="badge">VERSION 1.0</div>
+  <div class="header-right">
+    <span class="version">VERSION 1.0</span>
+    <button class="lang" id="languageButton" type="button" aria-label="Switch language">မြန်မာ</button>
+  </div>
 </header>
-
 <main>
-
   <section class="hero">
-    <h1>Discover Your Next App.</h1>
-    <p>
-      Explore RZX projects and trusted open-source applications
-      in one place.
-    </p>
+    <h1 id="heroTitle">Discover Your Next App.</h1>
+    <p id="heroText">Explore RZX projects and trusted open-source applications in one place.</p>
   </section>
-
-  <input
-    class="search"
-    type="search"
-    placeholder="Search applications..."
-    aria-label="Search applications"
-    oninput="searchApps(this.value)"
-  >
-
-  <h2>Featured Applications</h2>
-
+  <input class="search" id="searchInput" type="search" placeholder="Search applications..." aria-label="Search applications">
+  <nav class="filters" aria-label="Application categories">
+    <button class="filter active" data-category="all" id="filterAll">All</button>
+    <button class="filter" data-category="music" id="filterMusic">Music</button>
+    <button class="filter" data-category="ai" id="filterAI">AI & Creator</button>
+    <button class="filter" data-category="tools" id="filterTools">Developer Tools</button>
+  </nav>
+  <h2 class="section-title" id="featuredTitle">Featured Applications</h2>
   <section class="apps" id="appList">
-
-    <article class="card">
-      <div class="icon">🎵</div>
+    <article class="card" data-category="music" data-search="rzx music music player">
+      <div class="icon">🎵</div><span class="tag" data-en="RZX Project" data-my="RZX ပရောဂျက်">RZX Project</span>
       <h3>RZX Music</h3>
-      <p>Music player project. Sample listing.</p>
-      <button onclick="showInfo('RZX Music')">Explore</button>
+      <p data-en="A music player project from the RZX ecosystem." data-my="RZX အဖွဲ့အစည်း၏ Music Player ပရောဂျက်။">A music player project from the RZX ecosystem.</p>
+      <button class="primary details" data-app="music">Details</button>
     </article>
-
-    <article class="card">
-      <div class="icon">🤖</div>
-      <h3>RZX AI Manager</h3>
-      <p>YouTube creator management project. Sample listing.</p>
-      <button onclick="showInfo('RZX AI Manager')">Explore</button>
+    <article class="card" data-category="ai" data-search="rzx ai manager youtube creator">
+      <div class="icon">🤖</div><span class="tag" data-en="RZX Project" data-my="RZX ပရောဂျက်">RZX Project</span>
+      <h3>RZX YouTube AI Manager</h3>
+      <p data-en="A workspace project for YouTube creators." data-my="YouTube Creator များအတွက် စီမံခန့်ခွဲရေးပရောဂျက်။">A workspace project for YouTube creators.</p>
+      <button class="primary details" data-app="ai">Details</button>
     </article>
-
-    <article class="card">
-      <div class="icon">🛠️</div>
+    <article class="card" data-category="tools" data-search="rzx security toolkit developer security">
+      <div class="icon">🛠️</div><span class="tag" data-en="RZX Project" data-my="RZX ပရောဂျက်">RZX Project</span>
       <h3>RZX Security Toolkit</h3>
-      <p>Developer security tools. Sample listing.</p>
-      <button onclick="showInfo('RZX Security Toolkit')">Explore</button>
+      <p data-en="A collection of tools for developer security workflows." data-my="Developer Security လုပ်ငန်းစဉ်များအတွက် Tools များ။">A collection of tools for developer security workflows.</p>
+      <button class="primary details" data-app="tools">Details</button>
     </article>
-
   </section>
-
+  <p class="empty" id="emptyMessage">No applications found.</p>
+  <aside class="notice" id="notice">These are project showcase entries. Verified release downloads will be added after each project's release links are checked.</aside>
 </main>
-
-<footer>
-  © 2026 RZX Store · Built for Everyone
-</footer>
-
+<footer id="footerText">© 2026 RZX Store · Built for Everyone</footer>
+<dialog id="appDialog">
+  <h2 id="dialogTitle">Application details</h2>
+  <p id="dialogText"></p>
+  <button class="close" id="closeDialog" type="button">Close</button>
+</dialog>
 <script>
-  function showInfo(name) {
-    alert(name + " — Sample application listing.");
+  let language = "en";
+  let activeCategory = "all";
+  const copy = {
+    en: {
+      heroTitle:"Discover Your Next App.",
+      heroText:"Explore RZX projects and trusted open-source applications in one place.",
+      search:"Search applications...", featured:"Featured Applications",
+      all:"All", music:"Music", ai:"AI & Creator", tools:"Developer Tools",
+      empty:"No applications found.",
+      notice:"These are project showcase entries. Verified release downloads will be added after each project's release links are checked.",
+      footer:"© 2026 RZX Store · Built for Everyone", details:"Details", close:"Close",
+      dialog:"This is a project showcase entry. Verified project information and release downloads will be connected in a later development phase."
+    },
+    my: {
+      heroTitle:"သင့်အတွက် App အသစ်များ ရှာဖွေလိုက်ပါ။",
+      heroText:"RZX ပရောဂျက်များနှင့် ယုံကြည်စိတ်ချရသော Open-source App များကို တစ်နေရာတည်းမှာ ရှာဖွေပါ။",
+      search:"App များကို ရှာဖွေပါ...", featured:"အထူးဖော်ပြထားသော App များ",
+      all:"အားလုံး", music:"ဂီတ", ai:"AI နှင့် Creator", tools:"Developer Tools",
+      empty:"ရှာဖွေမှုနှင့် ကိုက်ညီသော App မတွေ့ပါ။",
+      notice:"ဤစာရင်းများသည် ပရောဂျက်မိတ်ဆက်မှုများသာ ဖြစ်သည်။ Release Link များကို စစ်ဆေးပြီးမှ Download လုပ်နိုင်ရန် ထည့်သွင်းပေးမည်။",
+      footer:"© 2026 RZX Store · အားလုံးအတွက် ဖန်တီးထားသည်", details:"အသေးစိတ်", close:"ပိတ်မည်",
+      dialog:"ဤသည် ပရောဂျက်မိတ်ဆက်စာမျက်နှာဖြစ်သည်။ စစ်ဆေးပြီးသော Project အချက်အလက်နှင့် Release Download များကို နောက်အဆင့်တွင် ချိတ်ဆက်ပေးမည်။"
+    }
+  };
+  function applyLanguage() {
+    const t = copy[language];
+    document.documentElement.lang = language === "my" ? "my" : "en";
+    document.getElementById("heroTitle").textContent = t.heroTitle;
+    document.getElementById("heroText").textContent = t.heroText;
+    document.getElementById("searchInput").placeholder = t.search;
+    document.getElementById("featuredTitle").textContent = t.featured;
+    document.getElementById("filterAll").textContent = t.all;
+    document.getElementById("filterMusic").textContent = t.music;
+    document.getElementById("filterAI").textContent = t.ai;
+    document.getElementById("filterTools").textContent = t.tools;
+    document.getElementById("emptyMessage").textContent = t.empty;
+    document.getElementById("notice").textContent = t.notice;
+    document.getElementById("footerText").textContent = t.footer;
+    document.getElementById("languageButton").textContent = language === "en" ? "မြန်မာ" : "English";
+    document.querySelectorAll(".details").forEach(button => button.textContent = t.details);
+    document.querySelectorAll(".tag").forEach(tag => tag.textContent = language === "my" ? tag.dataset.my : tag.dataset.en);
+    document.getElementById("closeDialog").textContent = t.close;
+    filterApps();
   }
-
-  function searchApps(query) {
-    const cards = document.querySelectorAll(".card");
-
-    cards.forEach(card => {
-      const name = card.innerText.toLowerCase();
-      card.style.display = name.includes(query.toLowerCase())
-        ? "block"
-        : "none";
+  function filterApps() {
+    const query = document.getElementById("searchInput").value.trim().toLowerCase();
+    let visible = 0;
+    document.querySelectorAll(".card").forEach(card => {
+      const categoryMatch = activeCategory === "all" || card.dataset.category === activeCategory;
+      const searchMatch = (card.dataset.search + " " + card.innerText).toLowerCase().includes(query);
+      const show = categoryMatch && searchMatch;
+      card.hidden = !show;
+      if (show) visible++;
     });
+    document.getElementById("emptyMessage").style.display = visible ? "none" : "block";
   }
+  document.getElementById("languageButton").addEventListener("click", () => {
+    language = language === "en" ? "my" : "en";
+    applyLanguage();
+  });
+  document.getElementById("searchInput").addEventListener("input", filterApps);
+  document.querySelectorAll(".filter").forEach(button => button.addEventListener("click", () => {
+    activeCategory = button.dataset.category;
+    document.querySelectorAll(".filter").forEach(item => item.classList.toggle("active", item === button));
+    filterApps();
+  }));
+  document.querySelectorAll(".details").forEach(button => button.addEventListener("click", () => {
+    document.getElementById("dialogTitle").textContent = button.closest(".card").querySelector("h3").textContent;
+    document.getElementById("dialogText").textContent = copy[language].dialog;
+    document.getElementById("appDialog").showModal();
+  }));
+  document.getElementById("closeDialog").addEventListener("click", () => document.getElementById("appDialog").close());
+  applyLanguage();
 </script>
-
 </body>
 </html>
